@@ -1,0 +1,155 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #fff;
+  position: relative;
+}
+
+/* ---- NỀN ĐỘNG ---- */
+#background {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #090979, #00d4ff, #ff0080);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+  z-index: 0;
+  overflow: hidden;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+#particles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- CONTAINER ---- */
+.container {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.title {
+  font-size: 3rem;
+  margin-bottom: 40px;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+  letter-spacing: 1px;
+}
+
+/* ---- CAROUSEL ---- */
+.carousel-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.carousel {
+  position: relative;
+  width: 420px;
+  height: 470px;
+  overflow: hidden;
+  border-radius: 30px;
+}
+
+.card {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateX(100%);
+  transition: all 0.8s cubic-bezier(.77,0,.18,1);
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 30px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.card.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.card img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 3px solid rgba(0,255,255,0.7);
+  box-shadow: 0 0 25px #00eaff;
+  object-fit: cover;
+  margin-bottom: 20px;
+  transition: 0.10s;
+}
+
+.card img:hover {
+  transform: scale(1.1) rotate(2deg);
+  box-shadow: 0 0 40px #00ffff;
+}
+
+.card h2 {
+  margin-bottom: 15px;
+  font-size: 1.6rem;
+  text-shadow: 0 0 15px rgba(0,255,255,0.4);
+}
+
+.card button {
+  background: linear-gradient(90deg, #ff0080, #ff8c00);
+  border: none;
+  color: white;
+  padding: 12px 28px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(255, 0, 128, 0.4);
+}
+
+.card button:hover {
+  background: linear-gradient(90deg, #ff8c00, #ff0080);
+  transform: scale(1.1);
+  box-shadow: 0 0 30px rgba(255, 0, 128, 0.8);
+}
+
+/* ---- NÚT CHUYỂN ---- */
+.nav {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  font-size: 1.6rem;
+  cursor: pointer;
+  transition: 1s;
+}
+
+.nav:hover {
+  background: rgba(0, 255, 255, 0.4);
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(0,255,255,0.7);
+}
